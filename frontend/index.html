@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sklep internetowy</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="scripts.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Sklep internetowy</h1>
+        <nav aria-label="Widoki sklepu">
+            <button type="button" class="zakladka aktywna" id="przycisk_produkty">Produkty</button>
+            <button type="button" class="zakladka" id="przycisk_koszyk">Koszyk</button>
+        </nav>
+    </header>
+
+    <section class="panel">
+        <div class="naglowek">
+            <h2>Status aplikacji</h2>
+            <button type="button" class="drugorzedny" id="odswiez">Odśwież status</button>
+        </div>
+        <div class="statusy">
+            <p id="wynik_backend" class="status">Sprawdzanie backendu...</p>
+            <p id="wynik_db" class="status">Sprawdzanie bazy...</p>
+        </div>
+        <p id="czas_statusu" class="czas_statusu" role="status"></p>
+    </section>
+
+    <p id="komunikat" role="status" aria-live="polite"></p>
+
+    <main>
+        <!-- WIDOK 1: lista produktow. -->
+        <section class="panel" id="widok_produkty">
+            <h2>Produkty</h2>
+            <div id="produkty" aria-live="polite">Ładowanie produktów...</div>
+
+            <h3>Dodaj produkt</h3>
+            <form id="formularz">
+                <input id="nazwa" placeholder="Nazwa produktu" aria-label="Nazwa produktu" required maxlength="100">
+                <input id="cena" type="number" placeholder="Cena w zł" aria-label="Cena w zł" min="0" max="99999999.99" step="0.01" required>
+                <button type="submit">Dodaj</button>
+            </form>
+        </section>
+
+        <!-- WIDOK 2: koszyk. Oba widoki dostaja dane tylko z API PHP. -->
+        <section class="panel" id="widok_koszyk" hidden>
+            <h2>Koszyk</h2>
+            <div id="koszyk" aria-live="polite">Ładowanie koszyka...</div>
+            <p class="razem">Razem: <span id="razem">--</span> zł</p>
+        </section>
+    </main>
+</body>
+</html>

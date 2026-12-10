@@ -1,52 +1,70 @@
 * { box-sizing: border-box; }
 body {
     font-family: Arial, sans-serif;
-    background: #f4f6fa;
-    color: #253247;
-    max-width: 900px;
+    color: #233149;
+    background: #f3f6fb;
+    max-width: 930px;
     margin: 35px auto;
     padding: 0 16px;
 }
-header { margin-bottom: 22px; }
-h1 { margin-bottom: 5px; }
-main { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+header { margin-bottom: 20px; }
+h1 { margin: 0 0 18px; font-size: 34px; }
+nav { display: flex; gap: 8px; }
 .panel {
     background: white;
-    border: 1px solid #e1e6ee;
-    border-radius: 12px;
-    padding: 20px;
+    border: 1px solid #e0e7f0;
+    border-radius: 14px;
+    padding: 22px;
     margin-bottom: 18px;
-    box-shadow: 0 2px 8px #15233a0a;
+    box-shadow: 0 3px 12px #24364e0a;
 }
-h2 { margin-top: 0; font-size: 20px; }
-h3 { font-size: 16px; margin-top: 25px; }
-.naglowek { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.statusy { display: flex; flex-wrap: wrap; gap: 10px; }
-.status { margin: 6px 0 0; padding: 9px 12px; border-radius: 8px; background: #eef1f6; }
+h2 { font-size: 21px; margin: 0 0 18px; }
+h3 { font-size: 17px; margin: 26px 0 14px; }
+.naglowek { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.naglowek h2 { margin: 0; }
+.statusy { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.status { margin: 0; padding: 10px 14px; border-radius: 9px; background: #edf1f8; }
 .ok { background: #e2f5e9; color: #17643b; }
-.blad { background: #fee8e8; color: #a32626; }
-.nieznany { background: #fff2d8; color: #825a11; }
-.czas_statusu { color: #69758a; font-size: 13px; margin: 12px 0 0; }
-.komunikat_bledu { color: #a32626; padding: 12px 0; }
-.wiersz { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #edf0f5; padding: 12px 0; }
-.wiersz span { overflow-wrap: anywhere; }
+.blad { background: #fee7e7; color: #a32626; }
+.nieznany { background: #fff0d5; color: #805610; }
+.czas_statusu { color: #708097; font-size: 13px; margin: 12px 0 0; }
 button {
-    border: 0;
-    border-radius: 7px;
-    padding: 9px 12px;
-    background: #3469d3;
+    background: #3268d5;
     color: white;
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 15px;
     cursor: pointer;
-    white-space: nowrap;
+    font-size: 14px;
 }
-button:hover { background: #2855ad; }
-button:disabled { cursor: wait; opacity: .65; }
-.drugorzedny { background: #e9effb; color: #2855ad; }
+button:hover { background: #2454b4; }
+button:disabled { opacity: .65; cursor: wait; }
+.drugorzedny { background: #e7eefb; color: #2857b0; }
 .drugorzedny:hover { background: #d7e3fc; }
-form { display: flex; gap: 8px; flex-wrap: wrap; }
-input { min-width: 0; padding: 9px; border: 1px solid #ccd5e2; border-radius: 7px; }
+.zakladka { background: white; border: 1px solid #d6e0ef; color: #3a526f; }
+.zakladka:hover { background: #e6ecf8; }
+.zakladka.aktywna { background: #3268d5; color: white; border-color: #3268d5; }
+.wiersz {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #e9edf4;
+    padding: 14px 0;
+}
+.wiersz span { overflow-wrap: anywhere; }
+form { display: flex; flex-wrap: wrap; gap: 10px; }
+input { padding: 11px; border: 1px solid #ccd5e2; border-radius: 8px; min-width: 0; font-size: 14px; }
 #nazwa { flex: 2; }
-#cena { width: 105px; }
-.razem { text-align: right; font-size: 18px; font-weight: bold; }
-#komunikat { min-height: 20px; color: #a32626; }
-@media (max-width: 680px) { main { grid-template-columns: 1fr; } }
+#cena { width: 140px; }
+.razem { text-align: right; font-weight: bold; font-size: 20px; }
+#komunikat { min-height: 20px; margin: 0 0 10px; color: #2454b4; }
+.komunikat_bledu { color: #a32626; padding: 10px 0; }
+[hidden] { display: none !important; }
+@media (max-width: 600px) {
+    body { margin: 22px auto; }
+    h1 { font-size: 29px; }
+    .panel { padding: 16px; }
+    .naglowek { align-items: flex-start; }
+    #nazwa { flex-basis: 100%; }
+}
