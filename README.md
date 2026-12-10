@@ -1,4 +1,4 @@
-# Sklep internetowy – projekt KM1 + KM2
+# Sklep internetowy – projekt
 
 Prosty sklep z koszykiem napisany w **PHP, JavaScript, HTML, CSS i PostgreSQL**. Całość uruchamia **Docker Compose**.
 
@@ -212,7 +212,7 @@ Przyklad bledu 404:
 
 ## 6. Reczne sprawdzenie API (PowerShell)
 
-W konsoli PowerShell mozna uzyc tych komend (na komputerze, gdzie dziala Docker):
+W konsoli PowerShell mozna uzyc tych komend:
 
 ```powershell
 # GET - lista i pojedynczy produkt
@@ -278,12 +278,4 @@ Backend nie wystawia portu na hosta; dostep do API odbywa sie przez Nginx na `lo
 | Frontend komunikuje sie tylko z backendem | `frontend/scripts.js` (`fetch('/api/...')`) |
 | Wlasny Dockerfile frontendu | `frontend/Dockerfile` |
 
-## 10. Co dopiero w KM3?
 
-**Nie implementowalismy KM3.** W kodzie backendu sa komentarze w miejscach, w ktorych pozniej latwo dodac historie operacji.
-
-W przyszlosci do zrobienia: tabela historii zmian, autor/data modyfikacji, endpoint historii produktu, widok historii, opcjonalne miekkie usuwanie i testy automatyczne. Trzeba wtedy dopilnowac, zeby historia i modyfikacja danych zapisywaly sie w **jednej transakcji SQL**. Nie ma jeszcze tych funkcji ani testow, bo sa wymagane dopiero na KM3.
-
----
-
-Projekt szkolny; serwer PHP `php -S` jest tylko do pracy lokalnej, nie do wdrozenia produkcyjnego.
